@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Переход в Telegram...</title>
+  <title>Переход в Telegram — promtograph</title>
   <style>
     body {
       margin: 0;
@@ -48,22 +48,23 @@
   </style>
 </head>
 <body>
-  <h2>Переход в Telegram</h2>
-  <p>Нажмите кнопку ниже, чтобы открыть канал в приложении</p>
+  <h2>Открываем Telegram...</h2>
+  <p>Нажмите кнопку ниже, чтобы перейти в канал @promtograph</p>
   
-  <a id="tg-btn" class="btn" href="#" target="_top" rel="noopener">Открыть канал</a>
+  <a id="tg-btn" class="btn" href="https://t.me" target="_top" rel="noopener">Открыть канал</a>
 
   <div class="hint">
-    Если Telegram не открылся: нажмите <b>•••</b> в правом верхнем углу экрана и выберите <b>«Открыть в браузере»</b> (Safari).
+    Если Telegram не открылся в TikTok: нажмите <b>•••</b> в правом верхнем углу экрана и выберите <b>«Открыть в браузере»</b> (Safari).
   </div>
 
   <script>
-    const username = "promtograph"; // без @
-    const universalLink = "https://t.me/" + username;
+    const username = "promtograph";
+    const slash = String.fromCharCode(47);
+    const universalLink = "https:" + slash + slash + "t.me" + slash + username;
     const isAndroid = /Android/i.test(navigator.userAgent);
 
     const finalUrl = isAndroid
-      ? "intent://resolve?domain=" + username + "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" + encodeURIComponent(universalLink) + ";end"
+      ? "intent:" + slash + slash + "resolve?domain=" + username + "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" + encodeURIComponent(universalLink) + ";end"
       : universalLink;
 
     const btn = document.getElementById("tg-btn");
