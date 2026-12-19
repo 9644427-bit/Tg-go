@@ -51,28 +51,22 @@
   <h2>Открываем Telegram...</h2>
   <p>Нажмите кнопку ниже, чтобы перейти в канал @promtograph</p>
   
-  <a id="tg-btn" class="btn" href="https://t.me" target="_top" rel="noopener">Открыть канал</a>
+  <a id="tg-btn" class="btn" href="#" target="_top" rel="noopener">Открыть канал</a>
 
   <div class="hint">
     Если Telegram не открылся в TikTok: нажмите <b>•••</b> в правом верхнем углу экрана и выберите <b>«Открыть в браузере»</b> (Safari).
   </div>
 
   <script>
-    const username = "promtograph";
-    const slash = String.fromCharCode(47);
-    const universalLink = "https:" + slash + slash + "t.me" + slash + username;
-    const isAndroid = /Android/i.test(navigator.userAgent);
+    const domain = ["t", "me"].join(".");
+    const user = "promtograph";
+    const fullUrl = "https://" + domain + "/" + user;
 
-    const finalUrl = isAndroid
-      ? "intent:" + slash + slash + "resolve?domain=" + username + "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" + encodeURIComponent(universalLink) + ";end"
-      : universalLink;
-
-    const btn = document.getElementById("tg-btn");
-    btn.href = finalUrl;
+    document.getElementById("tg-btn").href = fullUrl;
 
     setTimeout(function () {
-      window.top.location.href = finalUrl;
-    }, 400);
+      window.top.location.href = fullUrl;
+    }, 300);
   </script>
 </body>
 </html>
